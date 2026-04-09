@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>父が亡くなった後の手続きガイド</title>
+  <style>
+    :root {
+      --color-immediate: #4a5568;
+      --color-funeral:   #744210;
+      --color-after:     #1a4731;
+      --color-legal:     #1e3a5f;
+      --color-tax:       #4a1942;
+
+      --bg-immediate: #edf2f7;
+      --bg-funeral:   #fefce8;
+      --bg-after:     #f0fdf4;
+      --bg-legal:     #eff6ff;
+      --bg-tax:       #fdf4ff;
+
+      --accent-immediate: #718096;
+      --accent-funeral:   #d97706;
+      --accent-after:     #16a34a;
+      --accent-legal:     #2563eb;
+      --accent-tax:       #9333ea;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      background: #f7f8fa;
+      color: #1a202c;
+      line-height: 1.7;
+    }
+
+    /* ─── Header ─── */
+    header {
+      background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+      color: #fff;
+      text-align: center;
+      padding: 48px 24px 40px;
+    }
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    /* ─── Legend ─── */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      justify-content: center;
+      background: #fff;
+      padding: 16px 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #4a5568;
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── Timeline ─── */
+    .timeline {
+      max-width: 860px;
+      margin: 48px auto;
+      padding: 0 16px;
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 56px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #718096 0%, #d97706 20%, #16a34a 45%, #2563eb 70%, #9333ea 100%);
+      border-radius: 99px;
+    }
+
+    /* ─── Phase block ─── */
+    .phase {
+      margin-bottom: 40px;
+    }
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .phase-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      margin-left: 32px; /* (56px center - 48px/2) ≈ 32 */
+    }
+    .phase-title {
+      flex: 1;
+    }
+    .phase-title .timing {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+    .phase-title h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    /* ─── Cards ─── */
+    .cards {
+      margin-left: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      border-radius: 10px;
+      padding: 16px 20px;
+      border-left: 4px solid;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 14px;
+      align-items: start;
+    }
+    .card-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .card-body {}
+    .card-body strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .card-body p {
+      font-size: 0.83rem;
+      color: #4a5568;
+      margin: 0;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ─── Phase color theming ─── */
+    .phase--immediate .phase-icon { background: var(--accent-immediate); }
+    .phase--immediate .phase-title .timing { color: var(--accent-immediate); }
+    .phase--immediate .phase-title h2 { color: var(--color-immediate); }
+    .phase--immediate .card { background: var(--bg-immediate); border-color: var(--accent-immediate); }
+    .phase--immediate .card-num { background: var(--accent-immediate); }
+
+    .phase--funeral .phase-icon { background: var(--accent-funeral); }
+    .phase--funeral .phase-title .timing { color: var(--accent-funeral); }
+    .phase--funeral .phase-title h2 { color: var(--color-funeral); }
+    .phase--funeral .card { background: var(--bg-funeral); border-color: var(--accent-funeral); }
+    .phase--funeral .card-num { background: var(--accent-funeral); }
+
+    .phase--after .phase-icon { background: var(--accent-after); }
+    .phase--after .phase-title .timing { color: var(--accent-after); }
+    .phase--after .phase-title h2 { color: var(--color-after); }
+    .phase--after .card { background: var(--bg-after); border-color: var(--accent-after); }
+    .phase--after .card-num { background: var(--accent-after); }
+
+    .phase--legal .phase-icon { background: var(--accent-legal); }
+    .phase--legal .phase-title .timing { color: var(--accent-legal); }
+    .phase--legal .phase-title h2 { color: var(--color-legal); }
+    .phase--legal .card { background: var(--bg-legal); border-color: var(--accent-legal); }
+    .phase--legal .card-num { background: var(--accent-legal); }
+
+    .phase--tax .phase-icon { background: var(--accent-tax); }
+    .phase--tax .phase-title .timing { color: var(--accent-tax); }
+    .phase--tax .phase-title h2 { color: var(--color-tax); }
+    .phase--tax .card { background: var(--bg-tax); border-color: var(--accent-tax); }
+    .phase--tax .card-num { background: var(--accent-tax); }
+
+    /* urgent tag */
+    .tag--urgent { background: #fee2e2; color: #b91c1c; }
+    .tag--optional { background: #e0e7ff; color: #3730a3; }
+
+    /* ─── Notes ─── */
+    .notes {
+      max-width: 860px;
+      margin: 0 auto 60px;
+      padding: 0 16px;
+    }
+    .notes-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+    .notes-box h3 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+      color: #2d3748;
+    }
+    .notes-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .notes-box li {
+      font-size: 0.85rem;
+      color: #4a5568;
+      padding-left: 18px;
+      position: relative;
+    }
+    .notes-box li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #a0aec0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.78rem;
+      color: #a0aec0;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 560px) {
+      .timeline::before { left: 36px; }
+      .phase-icon { margin-left: 12px; width: 40px; height: 40px; font-size: 1.1rem; }
+      .cards { margin-left: 56px; }
+      .phase-title h2 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>父が亡くなった後の手続きガイド</h1>
+  <p>葬儀から相続・税務申告まで、時系列でわかる手続きの流れ</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:#718096"></span>臨終直後</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#d97706"></span>葬儀</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#16a34a"></span>葬儀後の行政手続き</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>相続手続き</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#9333ea"></span>税務申告</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#b91c1c"></span><span class="tag tag--urgent" style="margin:0">期限あり</span></div>
+</div>
+
+<div class="timeline">
+
+  <!-- ── Phase 1 ── -->
+  <div class="phase phase--immediate">
+    <div class="phase-header">
+      <div class="phase-icon">🕯️</div>
+      <div class="phase-title">
+        <div class="timing">当日〜翌日</div>
+        <h2>臨終直後にすること</h2>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">1</div>
+        <div class="card-body">
+          <strong>医師による死亡確認・死亡診断書の受け取り</strong>
+          <p>病院・施設で亡くなった場合は担当医師が作成。自宅死・突然死の場合はかかりつけ医または救急・警察に連絡。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">2</div>
+        <div class="card-body">
+          <strong>家族・親族への連絡</strong>
+          <p>配偶者・子・兄弟姉妹の順で連絡。遠方の親族には早めに知らせ、葬儀日程を共有する。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">3</div>
+        <div class="card-body">
+          <strong>葬儀社への連絡・遺体の搬送手配</strong>
+          <p>病院は長時間の安置を断るため、速やかに葬儀社を決定。搬送先（自宅 or 葬儀社の安置室）を指定する。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">4</div>
+        <div class="card-body">
+          <strong>葬儀の日程・形式を決める</strong>
+          <p>一般葬・家族葬・直葬などを選択。火葬場の空き状況を確認のうえ、通夜・葬儀の日時を確定する。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">5</div>
+        <div class="card-body">
+          <strong>訃報連絡（勤務先・友人・知人）</strong>
+          <p>父の勤務先・取引先・友人・町内会など。葬儀の形式・日程が決まり次第、案内を送る。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Phase 2 ── -->
+  <div class="phase phase--funeral">
+    <div class="phase-header">
+      <div class="phase-icon">⛩️</div>
+      <div class="phase-title">
+        <div class="timing">2〜4日目</div>
+        <h2>葬儀・告別式</h2>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">1</div>
+        <div class="card-body">
+          <strong>通夜</strong>
+          <p>故人と最後の夜を過ごす儀式。宗教・宗派に合わせた形式で行う（仏式・神式・キリスト教式など）。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">2</div>
+        <div class="card-body">
+          <strong>葬儀・告別式</strong>
+          <p>親族・参列者とともに故人を見送る。喪主挨拶・弔辞・焼香・出棺の順に進める。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">3</div>
+        <div class="card-body">
+          <strong>火葬・収骨（お骨上げ）</strong>
+          <p>火葬許可証を火葬場に提出。火葬後に埋葬許可証が発行される（納骨時に必要）。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">4</div>
+        <div class="card-body">
+          <strong>初七日法要</strong>
+          <p>近年は葬儀当日に繰り上げて行うことが多い。精進落としの食事も同日に。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Phase 3 ── -->
+  <div class="phase phase--after">
+    <div class="phase-header">
+      <div class="phase-icon">📋</div>
+      <div class="phase-title">
+        <div class="timing">葬儀後〜49日</div>
+        <h2>行政・保険の手続き</h2>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">1</div>
+        <div class="card-body">
+          <strong>死亡届の提出<span class="tag tag--urgent">7日以内</span></strong>
+          <p>市区町村の窓口へ。死亡診断書（死亡届と一体の用紙）に必要事項を記入して提出。火葬許可証が同時に発行される。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">2</div>
+        <div class="card-body">
+          <strong>世帯主変更届<span class="tag tag--urgent">14日以内</span></strong>
+          <p>故人が世帯主だった場合、新しい世帯主を届け出る（市区町村窓口）。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">3</div>
+        <div class="card-body">
+          <strong>年金受給停止の手続き<span class="tag tag--urgent">14日以内</span></strong>
+          <p>年金事務所または街角の年金相談センターへ。受給停止が遅れると過払い分の返還が必要になる。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">4</div>
+        <div class="card-body">
+          <strong>健康保険証の返却・資格喪失届<span class="tag tag--urgent">14日以内</span></strong>
+          <p>国民健康保険は市区町村、会社員は勤務先（健康保険組合）へ。埋葬料・葬祭費の申請も同時に行う。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">5</div>
+        <div class="card-body">
+          <strong>生命保険・死亡保険金の請求<span class="tag tag--urgent">3年以内</span></strong>
+          <p>保険会社へ死亡診断書・保険証券を提出。受取人が請求する。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">6</div>
+        <div class="card-body">
+          <strong>四十九日法要・納骨の準備</strong>
+          <p>お寺・霊園への連絡、引き出物・会食の手配。納骨時は埋葬許可証が必要。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Phase 4 ── -->
+  <div class="phase phase--legal">
+    <div class="phase-header">
+      <div class="phase-icon">⚖️</div>
+      <div class="phase-title">
+        <div class="timing">49日〜10ヶ月</div>
+        <h2>相続手続き</h2>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">1</div>
+        <div class="card-body">
+          <strong>遺言書の確認</strong>
+          <p>自筆証書遺言は家庭裁判所での検認が必要。公正証書遺言はすぐに効力あり。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">2</div>
+        <div class="card-body">
+          <strong>相続人・相続財産の調査</strong>
+          <p>戸籍謄本を収集して相続人を確定。預貯金・不動産・株式・負債の一覧を作成する。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">3</div>
+        <div class="card-body">
+          <strong>相続放棄の検討<span class="tag tag--urgent">3ヶ月以内</span></strong>
+          <p>借金が多い場合は家庭裁判所に相続放棄を申述。単純承認・限定承認と選択する。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">4</div>
+        <div class="card-body">
+          <strong>遺産分割協議・遺産分割協議書の作成</strong>
+          <p>相続人全員で合意し、署名・実印・印鑑証明書を添付した協議書を作成。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">5</div>
+        <div class="card-body">
+          <strong>銀行口座の名義変更・解約</strong>
+          <p>各金融機関に死亡届・戸籍謄本・遺産分割協議書等を提出。口座凍結を解除して払い戻しを受ける。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">6</div>
+        <div class="card-body">
+          <strong>不動産の相続登記<span class="tag tag--urgent">3年以内 ※義務</span></strong>
+          <p>法務局へ相続登記を申請。2024年4月から義務化（違反には過料）。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">7</div>
+        <div class="card-body">
+          <strong>自動車・株式・その他の名義変更</strong>
+          <p>車は陸運局、株式は証券会社へ。それぞれ遺産分割協議書等が必要。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Phase 5 ── -->
+  <div class="phase phase--tax">
+    <div class="phase-header">
+      <div class="phase-icon">🧾</div>
+      <div class="phase-title">
+        <div class="timing">4ヶ月〜10ヶ月</div>
+        <h2>税務申告</h2>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">1</div>
+        <div class="card-body">
+          <strong>準確定申告<span class="tag tag--urgent">4ヶ月以内</span></strong>
+          <p>故人が給与所得・事業所得・不動産所得等を得ていた場合、相続人が代わりに確定申告を行う。税務署へ提出。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">2</div>
+        <div class="card-body">
+          <strong>相続税の申告・納付<span class="tag tag--urgent">10ヶ月以内</span></strong>
+          <p>遺産総額が基礎控除（3,000万円＋600万円×法定相続人数）を超える場合に必要。税務署または税理士に相談を。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">3</div>
+        <div class="card-body">
+          <strong>固定資産税・住民税の確認</strong>
+          <p>不動産を相続した場合、翌年度から固定資産税の納税義務者が変わる。市区町村へ確認。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /timeline -->
+
+<div class="notes">
+  <div class="notes-box">
+    <h3>📌 よく使う書類まとめ</h3>
+    <ul>
+      <li><strong>死亡診断書（死亡届）：</strong>ほぼすべての手続きの起点。複数枚コピーを保管しておく（原本は死亡届提出時に役場に残る）。</li>
+      <li><strong>戸籍謄本（除籍謄本・改製原戸籍）：</strong>相続人確定・金融機関手続きに必要。出生から死亡まで一連のものを収集する。</li>
+      <li><strong>遺産分割協議書：</strong>相続人全員の署名・実印が必要。不動産・預金・株式の名義変更に使用。</li>
+      <li><strong>印鑑証明書：</strong>協議書に添付。有効期限（3ヶ月以内）に注意して取得する。</li>
+      <li><strong>埋葬許可証：</strong>火葬場が発行。納骨時に霊園・寺院に提出する。</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  情報は一般的なケースを想定しています。状況によって異なる場合があるため、詳細は専門家（司法書士・税理士・弁護士）にご確認ください。
+</footer>
+
+</body>
+</html>
