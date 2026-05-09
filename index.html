@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>フライフィッシング入門</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav>
+        <h1>Fly Fishing Japan</h1>
+        <a class="btn" href="#contact">体験予約</a>
+      </nav>
+      <div class="hero-content">
+        <p class="tag">静かな流れに、最高の一投を。</p>
+        <h2>フライフィッシングの世界へようこそ</h2>
+        <p>
+          道具の選び方からキャスティングのコツ、全国のおすすめ渓流スポットまで。
+          初心者でも楽しめるフライフィッシング情報をまとめました。
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="cards" id="basics">
+        <article>
+          <h3>必要な道具</h3>
+          <ul>
+            <li>フライロッド（#3〜#5）</li>
+            <li>フライリール</li>
+            <li>フライライン & リーダー</li>
+            <li>ウェーダー & フィッシングベスト</li>
+          </ul>
+        </article>
+        <article>
+          <h3>基本テクニック</h3>
+          <ul>
+            <li>オーバーヘッドキャスト</li>
+            <li>ロールキャスト</li>
+            <li>ナチュラルドリフト</li>
+            <li>合わせのタイミング</li>
+          </ul>
+        </article>
+        <article>
+          <h3>シーズン目安</h3>
+          <ul>
+            <li>春: ドライフライが好調</li>
+            <li>夏: 朝夕のライズ狙い</li>
+            <li>秋: 大型魚のチャンス</li>
+            <li>冬: 管理釣り場で練習</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="spotlight">
+        <h3>今週のヒント</h3>
+        <p id="tip">読み込み中...</p>
+        <button id="next-tip">別のヒントを見る</button>
+      </section>
+
+      <section class="contact" id="contact">
+        <h3>ガイド体験を予約する</h3>
+        <form>
+          <label>
+            お名前
+            <input type="text" placeholder="山田 太郎" required />
+          </label>
+          <label>
+            メールアドレス
+            <input type="email" placeholder="example@mail.com" required />
+          </label>
+          <label>
+            希望日
+            <input type="date" required />
+          </label>
+          <button type="submit">送信</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <small>© 2026 Fly Fishing Japan</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
